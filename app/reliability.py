@@ -30,7 +30,14 @@ class CircuitBreaker:
     def record_failure(self):
         self.failures += 1
         if self.failures >= self.failure_threshold:
+            self.open_for = self.cooldown
             self.opened_at = time.monotonic()
+
+    def trip(self, seconds: float):
+        """Open the circuit right away for a fixed time (for example, a daily quota)."""
+        self.open_for = seconds
+        self.opened_at = time.monotonic()
+
 
 
 def is_retryable(exc: Exception) -> bool:
@@ -44,9 +51,10 @@ def is_retryable(exc: Exception) -> bool:
 
 def is_quota_exhausted(exc: Exception) -> bool:
     if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
-        body = exc.response.text
-        return "RESOURCE_EXHAUSTED" in body or "per day" in body
+        body = exc.response.text.lower()
+        return "per day" in body or "perday" in body
     return False
+
 
 class AllProvidersFailed(Exception):
     def __init__(self, errors: list[str]):
@@ -96,9 +104,9 @@ class Router:
                         raise  # e.g. a 400 is our bug, retrying won't help
 
                     if is_quota_exhausted(e):
-                        breaker.record_failure()
-                        errors.append(f"{provider.name}: quota exhausted")
-                        break  # don't retry, move to the next provider
+                        breaker.trip(seconds=3600)  # try again in an hour, not every request
+                        errors.append(f"{provider.name}: daily quota exhausted")
+                        break  # no retries, go to the next provider
 
                     breaker.record_failure()
                     errors.append(f"{provider.name} attempt {attempt + 1}: {type(e).__name__}")
