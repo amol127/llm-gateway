@@ -1,0 +1,25 @@
+[33ma4ecc62[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m fix: skip retries on daily-quota 429s and fall back immediately
+[33m3b3024c[m[33m ([m[1;31morigin/fix/quota-fallback[m[33m)[m fix: skip retries on daily-quota 429s and fall back immediately
+[33m81ada14[m merge: resolve DECISIONS.md conflict
+[33mf4f752b[m Merge pull request #2 from amol127/fix/outage-resilience
+[33m9848fed[m chore: stop tracking generated load-test output, keep key results
+[33m90f5b99[m fix: fail fast on DB outage, serve stale auth with breaker, guard Redis
+[33mb838e28[m perf: batch request logging, remove semantic lookup, make timing opt-in
+[33mb9dbb21[m perf: batch request logging, remove semantic lookup from hot path (4x throughput)
+[33m540bd56[m feat: add LLM judge with reasons and calibration script
+[33meacdf9b[m Merge pull request #1 from amol127/feat/eval-gate
+[33m5d94d1f[m[33m ([m[1;31morigin/feat/eval-gate[m[33m)[m fix: synchronize project dependencies
+[33m187a0be[m feat: create the workflow files to run eval on cli
+[33mb25a3bd[m feat: add eval gate CLI and GitHub Action
+[33m91c9e05[m feat: add PII masking guardrails (mask/block modes)
+[33m93cc349[m feat: add pgvector semantic cache with threshold calibration eval
+[33m27a582c[m feat: add per-tenant exact-match response cache with savings tracking
+[33m76322eb[m feat: add per-tenant exact-match response cache with savings tracking
+[33m3ae687a[m feat: add request tracing, cost calculation, and /usage endpoint
+[33m9cd6a71[m feat: use HTTPBearer so API docs support authorization
+[33m94506b0[m feat: add Redis token-bucket rate limiting per tenant
+[33m06b3e42[m feat: add Postgres, tenants, and hashed API key authentication
+[33m156e124[m feat: add retry with backoff, provider fallback, and circuit breaker
+[33m38bf1d7[m feat: add Gemini and mock providers
+[33m4113b19[m chore: initialize FastAPI project with health and chat endpoints
+[33m8fb46f6[m Initial commit

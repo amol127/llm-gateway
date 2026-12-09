@@ -6,8 +6,8 @@ from app.db import Base, SessionLocal, engine
 from app.models import ApiKey, Tenant
 
 async def main(tenant_name: str):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    # async with engine.begin() as conn:
+    #     await conn.run_sync(Base.metadata.create_all)
     async with SessionLocal() as session:
         tenant = await session.scalar(select(Tenant).where(Tenant.name == tenant_name))
         if tenant is None:

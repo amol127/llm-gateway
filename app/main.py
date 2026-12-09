@@ -37,9 +37,9 @@ log = logging.getLogger("gateway")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with engine.begin() as conn:
+    # async with engine.begin() as conn:
         # await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-        await conn.run_sync(Base.metadata.create_all)
+        # await conn.run_sync(Base.metadata.create_all)
         # await conn.run_sync(Base.metadata.create_all)
     task = asyncio.create_task(log_writer())
     yield
