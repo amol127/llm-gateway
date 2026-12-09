@@ -9,5 +9,5 @@ def build_router() -> Router:
     routes = {"mock": [("mock", "mock-1")]}
     if settings.gemini_api_key.get_secret_value():
         providers.append(GeminiProvider())
-        routes["fast"] = [("gemini", "gemini-2.5-flash")]
+        routes["fast"] = [("gemini", "gemini-2.5-flash"), ("mock", "mock-1")]
     return Router(providers, routes=routes)
