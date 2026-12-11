@@ -1,7 +1,5 @@
 import asyncio
-
 import redis.asyncio as redis
-
 from app.redis_guard import breaker, guarded
 
 

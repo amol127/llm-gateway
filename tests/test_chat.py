@@ -6,12 +6,6 @@ from app.providers.mock import MockProvider
 from app.reliability import Router
 from app.ratelimit import rate_limit
 
-# def test_chat(monkeypatch):
-#     monkeypatch.setattr(main, "router", Router([MockProvider(latency=0)]))
-#     client = TestClient(app)
-#     r = client.post("/v1/chat", json={"model": "x", "messages": [{"role": "user", "content": "hey"}]})
-#     assert r.status_code == 200
-#     assert r.json()["text"] == "mock reply to: hey"
 
 
 
@@ -40,4 +34,8 @@ def test_chat_requires_key():
     assert r.status_code == 401
 
 
+def test_debug_breakers_requires_key():
+    client = TestClient(app)
+    assert client.get("/debug/breakers").status_code == 401
+    
 

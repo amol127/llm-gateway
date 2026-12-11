@@ -17,6 +17,8 @@ class Settings(BaseSettings):
 
     timing_enabled: bool = False
 
+    docs_enabled: bool = True
+
 
     
 
