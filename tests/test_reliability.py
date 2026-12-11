@@ -6,7 +6,6 @@ from app.reliability import UnknownModel
 
 import httpx
 
-
 MSG = [{"role": "user", "content": "hi"}]
 
 def test_fallback_to_second_provider():

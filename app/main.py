@@ -43,16 +43,12 @@ async def lifespan(app: FastAPI):
     task.cancel()
 
 
-app = FastAPI(title="LLM Gateway", lifespan=lifespan)
+app = FastAPI(title="LLM Gateway", lifespan=lifespan,
+               docs_url="/docs" if settings.docs_enabled else None,
+               redoc_url=None,
+                openapi_url="/openapi.json" if settings.docs_enabled else None,)
 provider = MockProvider()
 
-
-
-
-# router = Router([
-#     MockProvider(name="flaky", failure_rate=0.5),
-#     MockProvider(name="reliable"),
-# ])
 
 router = build_router()
 
@@ -182,12 +178,12 @@ async def timings(tenant_id: int = Depends(authenticate)):
 
 
 
+
+
 @app.get("/debug/breakers")
-async def breakers():
+async def breakers(tenant_id: int = Depends(authenticate)):
     return {n: {"failures": b.failures, "open": b.opened_at is not None}
             for n, b in router.breakers.items()}
-
-
 
 
 
